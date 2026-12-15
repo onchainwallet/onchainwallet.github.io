@@ -24,9 +24,15 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - name: Pick base path
+        # <user>.github.io repos are served from the root; other repos from /<repo>/
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          case "$REPO" in
+            *.github.io) echo "VITE_BASE=/" >> "$GITHUB_ENV" ;;
+            *)           echo "VITE_BASE=/$REPO/" >> "$GITHUB_ENV" ;;
+          esac
       - run: npm run build
-        env:
-          VITE_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
