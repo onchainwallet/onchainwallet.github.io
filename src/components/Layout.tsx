@@ -42,7 +42,7 @@ export function Nav({ items }: { items: NavItem[] }) {
           </Icon>
         )}
       </button>
-      <Link to="/#get" className="btn btn-primary btn-sm">
+      <Link to="/#top" className="btn btn-primary btn-sm">
         Get On-chain
       </Link>
     </nav>

@@ -4,16 +4,16 @@ import Landing from './pages/Landing';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import BackToTop from './components/BackToTop';
 
-/** Scrolls to the #hash target on navigation, or to the top when there is none. */
+/** Scrolls to the #hash target on navigation, or to the very top when there is none (or for #top). */
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
-    if (hash) {
+    if (hash && hash !== '#top') {
       document.getElementById(hash.slice(1))?.scrollIntoView();
     } else {
       window.scrollTo(0, 0);
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
   return null;
 }
 
