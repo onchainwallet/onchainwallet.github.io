@@ -20,6 +20,9 @@ const EXTENSION_URL = '#';
 
 const FAQ_PREVIEW = 5;
 
+/** Served from public/media; BASE_URL keeps it working under a GitHub Pages sub-path. */
+const INTRO_VIDEO = `${import.meta.env.BASE_URL}media/on-chain-wallet-intro.mp4`;
+
 const navItems: NavItem[] = [
   { label: 'Features', to: '/#features' },
   { label: 'Extension & mobile', to: '/#platforms' },
@@ -107,6 +110,16 @@ export default function Landing() {
         </div>
         <HeroMockups />
       </header>
+
+      <section id="intro" aria-labelledby="v-h" className="section">
+        <SectionHead id="v-h" kicker="See it in action" title="Meet On-chain." />
+        <div className="video-frame">
+          <video controls preload="metadata" playsInline aria-labelledby="v-h">
+            <source src={INTRO_VIDEO} type="video/mp4" />
+            Your browser cannot play this video. <a href={INTRO_VIDEO}>Download the intro video</a>.
+          </video>
+        </div>
+      </section>
 
       <section id="features" aria-labelledby="f-h" className="section">
         <SectionHead id="f-h" kicker="Everything in one wallet" title="Built for how Cardano is actually used." />
